@@ -31,6 +31,15 @@
 *::after {
   box-sizing: border-box;
 }
+
+/* ── Brand Red Custom Cursor & Caret ───────────────────────── */
+:root {
+  --brand-red: #a4161a;
+  --brand-red-dark: #8b1116;
+  --cursor-default: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M5.5 3.2L18.8 12.2L12.5 13.5L9.5 19.8L5.5 3.2Z" fill="%23a4161a" stroke="%23ffffff" stroke-width="1.8" stroke-linejoin="round"/></svg>') 5 3, auto;
+  --cursor-pointer: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M9 3a1.5 1.5 0 0 1 3 0v7h.5a1.5 1.5 0 0 1 3 0v.5h.5a1.5 1.5 0 0 1 3 0V12a1.5 1.5 0 0 1 3 0v4.5c0 4-3.2 7.2-7.2 7.2H13c-2.3 0-4.4-1.1-5.6-3l-3.2-5a1.6 1.6 0 0 1 2.6-1.8L8 15.5V3a1.5 1.5 0 0 1 1-1z" fill="%23a4161a" stroke="%23ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>') 9 2, pointer;
+}
+
 html,
 body {
   margin: 0;
@@ -39,6 +48,41 @@ body {
   -webkit-font-smoothing: antialiased;
   background: #faf9f7;
   color: #111827;
+  cursor: var(--cursor-default);
+}
+
+a,
+button,
+[role="button"],
+select,
+summary,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"],
+.cursor-pointer,
+a *,
+button *,
+[role="button"] * {
+  cursor: var(--cursor-pointer);
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  caret-color: var(--brand-red);
+}
+
+::selection {
+  background-color: #a4161a;
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: #a4161a;
+  color: #ffffff;
 }
 a {
   color: inherit;
