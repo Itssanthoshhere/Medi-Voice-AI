@@ -24,6 +24,12 @@ function Provider({ children }: Readonly<{ children: React.ReactNode }>) {
   const [isOnboardingOpen, setIsOnboardingOpen] = useState<boolean>(false);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("onboarding") === "1") {
+        setIsOnboardingOpen(true);
+      }
+    }
     if (isLoaded && user) {
       CreateNewUser();
     }
@@ -57,11 +63,11 @@ function Provider({ children }: Readonly<{ children: React.ReactNode }>) {
         value={{ userDetails, setUserDetails, refreshUser }}
       >
         {children}
-        {isLoaded && user && (
+        {(user || isOnboardingOpen) && (
           <OnboardingModal
             isOpen={isOnboardingOpen}
-            userEmail={user.primaryEmailAddress?.emailAddress || ""}
-            initialName={user.fullName || user.firstName || ""}
+            userEmail={user?.primaryEmailAddress?.emailAddress || "patient@medivoice.ai"}
+            initialName={user?.fullName || user?.firstName || "Santhosh Kumar"}
             onComplete={(updatedData) => {
               setUserDetails(updatedData);
               setIsOnboardingOpen(false);

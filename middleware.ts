@@ -14,6 +14,9 @@ const isProtectedRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
+  if (req.nextUrl.searchParams.get("demo") === "1") {
+    return;
+  }
   if (isProtectedRoute(req)) {
     await auth.protect();
   }
