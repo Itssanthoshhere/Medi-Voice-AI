@@ -30,7 +30,7 @@ the odd-numbered half (test) that played no part in tuning.
 | First version (no filter, no lexicon) | 50.0% | 62.5% | 0.586 | 100% |
 | **Tuned (shipped)** | **58.3%** | **66.7%** | **0.666** | **17%** |
 
-Across all 49 questions the tuned retriever scores hit@1 57.1%, hit@3 77.6%, MRR 0.693.
+Across all 49 questions the tuned retriever scores hit@1 59.2%, hit@3 77.6%, MRR 0.703.
 
 Read these with care:
 - **Strict label matching understates quality.** Some "misses" are reasonable sources (e.g. "Vitamin D Deficiency" for a
@@ -49,6 +49,8 @@ Read these with care:
 - Content is credited to MedlinePlus / NLM in the UI. Medical-emergency handling is unchanged: the chat page's
   existing red-flag checks run before any message is sent.
 - Retrieval only adds context; the doctor prompt and its disclaimers are untouched.
+- The counsellor persona (Dr. Maya) gets no references: its prompt forbids mentioning medication, and MedlinePlus pages on
+  depression and anxiety discuss medicines. Its chat behaves exactly as before.
 
 ## Rebuild the corpus
 

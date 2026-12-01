@@ -72,6 +72,18 @@ Reading the tables:
 - **Heart-rate and some inputs add little.** They are kept because the app already records them.
 - The card says "screening aid, not a diagnosis" and nothing here replaces a doctor.
 
+## How the card turns app data into model inputs
+
+- **High blood pressure (diabetes model):** the survey asks whether a doctor has said you have high blood pressure. The
+  card counts a reading of 140/90 or higher, or any blood-pressure medication, as "yes". A single reading of 130/80 does
+  not count, because it would double the diabetes estimate on one measurement.
+- **Glucose (heart model):** not pre-filled from the vitals log, because vitals can be recorded after a meal. A
+  post-meal 160 mg/dL would raise the heart estimate by about 60% compared with a fasting 85. Enter a fasting value.
+- **Age:** the heart estimate is only given for ages 32 to 70, the range the study covered. Other inputs far outside the
+  studied range are capped, and the card says so.
+- **Existing conditions:** someone who reports diabetes or heart disease gets no estimate for that condition, because
+  both models predict who will develop it.
+
 ## Reproduce
 
 ```bash

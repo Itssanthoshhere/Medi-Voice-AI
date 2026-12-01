@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { useUser } from "@clerk/nextjs";
 import { Loader2, ShieldAlert, TrendingDown, TrendingUp } from "lucide-react";
@@ -14,6 +14,8 @@ type Result = {
   baseRate: number;
   relativeToAverage?: number;
   assumed: string[];
+  clamped?: string[];
+  notApplicable?: string;
   raising: Factor[];
   lowering: Factor[];
 };
@@ -26,7 +28,7 @@ const EMPTY: Form = {
 };
 
 const ASSUMED_LABELS: Record<string, string> = {
-  diaBP: "diastolic blood pressure", totChol: "cholesterol", glucose: "blood glucose", BMI: "BMI",
+  sysBP: "systolic blood pressure", diaBP: "diastolic blood pressure", totChol: "cholesterol", glucose: "blood glucose", BMI: "BMI",
   heartRate: "heart rate", currentSmoker: "smoking", BPMeds: "blood-pressure medication", diabetes: "diabetes diagnosis",
   HighBP: "high blood pressure", HighChol: "high cholesterol", GenHlth: "general health",
   HeartDiseaseorAttack: "heart disease history", DiffWalk: "difficulty walking", Sex: "sex", Age: "age",
@@ -62,8 +64,13 @@ export default function RiskAssessmentCard() {
   }, []);
 
   // Pre-fill from what the app already knows about the selected person. Everything stays editable.
+  // A late response for a previous person is ignored, and when the same person is reloaded (the login finishing
+  // after the page) only empty fields are filled, so nothing the user typed is overwritten.
+  const loadedFor = useRef("");
   useEffect(() => {
     if (!memberId) return;
+    let cancelled = false;
+    const sameMember = loadedFor.current === memberId;
     const member = members.find((m) => m.memberId === memberId);
     const next: Form = { ...EMPTY };
     const filled: string[] = [];
@@ -83,7 +90,6 @@ export default function RiskAssessmentCard() {
         if (v) {
           set("sysBP", v.bpSystolic, "blood pressure");
           set("diaBP", v.bpDiastolic, "blood pressure");
-          set("glucose", v.bloodGlucose, "glucose");
           set("heartRate", v.heartRate, "heart rate");
         }
       } catch {}
@@ -104,10 +110,15 @@ export default function RiskAssessmentCard() {
           }
         }
       } catch {}
-      setForm(next);
+      if (cancelled) return;
+      loadedFor.current = memberId;
+      setForm((f) => (sameMember ? Object.fromEntries(Object.entries(next).map(([k, v]) => [k, f[k] === "" ? v : f[k]])) : next));
       setPrefilled(Array.from(new Set(filled)));
-      setData(null);
+      if (!sameMember) setData(null);
     })();
+    return () => {
+      cancelled = true;
+    };
   }, [memberId, members, email]);
 
   const update = (k: string, v: string) => {
@@ -167,7 +178,9 @@ export default function RiskAssessmentCard() {
           </span>
         )}
       </div>
-      {!r.ready ? (
+      {r.notApplicable ? (
+        <p className="text-xs text-gray-500">{r.notApplicable}</p>
+      ) : !r.ready ? (
         <p className="text-xs text-gray-500">
           Add {r.missingRequired.map((m) => ASSUMED_LABELS[m] ?? (m === "male" ? "sex" : m === "sysBP" ? "systolic blood pressure" : m)).join(", ")} to see this estimate.
         </p>
@@ -205,6 +218,11 @@ export default function RiskAssessmentCard() {
                 </p>
               ))}
             </div>
+          )}
+          {r.clamped && r.clamped.length > 0 && (
+            <p className="text-[11px] text-amber-700">
+              Unusually high or low values were capped to the range seen in the study: {r.clamped.map((a) => ASSUMED_LABELS[a] ?? a).join(", ")}.
+            </p>
           )}
           {r.assumed.length > 0 && (
             <p className="text-[11px] text-gray-400">
@@ -272,7 +290,8 @@ export default function RiskAssessmentCard() {
         {num("sysBP", "Systolic BP", "mmHg")}
         {num("diaBP", "Diastolic BP", "mmHg")}
         {num("totChol", "Total cholesterol", "mg/dL")}
-        {num("glucose", "Blood glucose", "mg/dL")}
+        {/* Not pre-filled: vitals readings can be taken after a meal, which would wrongly raise the heart estimate. */}
+        {num("glucose", "Fasting glucose", "mg/dL")}
         {num("BMI", "BMI", "kg/m²")}
         {num("heartRate", "Heart rate", "bpm")}
         {yesNo("currentSmoker", "Smoker now?")}

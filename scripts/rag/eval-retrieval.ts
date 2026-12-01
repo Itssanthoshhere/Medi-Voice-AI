@@ -2,6 +2,9 @@
 // Each question is a plain-language patient query; `want` lists the MedlinePlus topics that would be a correct source.
 import { createRetriever, DEFAULT_PARAMS, RetrieverParams } from "../../lib/rag/retrieve";
 
+// The untuned starting point (no filter, no lexicon). DEFAULT_PARAMS is the tuned setting that ships.
+const FIRST_VERSION: RetrieverParams = { k1: 1.5, b: 0.75, titleRepeat: 3, minCoverage: 0, lexicon: false };
+
 const IN_SCOPE: { q: string; want: string[] }[] = [
   { q: "what is high blood pressure and how is it treated", want: ["High Blood Pressure"] },
   { q: "why do I get headaches with nausea and sensitivity to light", want: ["Migraine", "Headaches"] },
@@ -110,10 +113,10 @@ for (const titleRepeat of [1, 2, 3])
         }
 const tuned = best!.params;
 
-console.log(`DEV  (${DEV.inScope.length} in-scope) baseline : ${fmt(evaluate(DEFAULT_PARAMS, DEV))}`);
+console.log(`DEV  (${DEV.inScope.length} in-scope) baseline : ${fmt(evaluate(FIRST_VERSION, DEV))}`);
 console.log(`DEV  tuned ${JSON.stringify(tuned)}\n                              : ${fmt(evaluate(tuned, DEV))}\n`);
 const tunedTest = evaluate(tuned, TEST);
-console.log(`TEST (${TEST.inScope.length} in-scope) baseline : ${fmt(evaluate(DEFAULT_PARAMS, TEST))}`);
+console.log(`TEST (${TEST.inScope.length} in-scope) baseline : ${fmt(evaluate(FIRST_VERSION, TEST))}`);
 console.log(`TEST tuned                    : ${fmt(tunedTest)}`);
 console.log(`\nALL ${IN_SCOPE.length} in-scope, tuned: ${fmt(evaluate(tuned, { inScope: IN_SCOPE, oos: OUT_OF_SCOPE }))}`);
 if (tunedTest.misses.length) console.log(`\nTEST misses (not in top 3):\n` + tunedTest.misses.join("\n"));

@@ -57,8 +57,19 @@ export interface RiskResult {
   /** risk divided by the study's average risk */
   relativeToAverage?: number;
   assumed: string[];
+  /** Inputs that were outside the range seen in training and were capped to it. */
+  clamped?: string[];
+  /** Set when no estimate should be shown, with the reason (outside the studied ages, or condition already present). */
+  notApplicable?: string;
   raising: Factor[];
   lowering: Factor[];
+}
+
+/** Ages the heart-disease study covered. Outside this range the model would be extrapolating, so no estimate is given. */
+const HEART_AGE_RANGE: [number, number] = [32, 70];
+
+export function notApplicable(model: ModelId, reason: string): RiskResult {
+  return { model, ready: false, missingRequired: [], baseRate: specs[model].baseRate, assumed: [], raising: [], lowering: [], notApplicable: reason };
 }
 
 const sigmoid = (z: number) => 1 / (1 + Math.exp(-z));
@@ -75,12 +86,19 @@ export function assessRisk(model: ModelId, inputs: RiskInputs): RiskResult {
     return { model, ready: false, missingRequired, baseRate: spec.baseRate, assumed: [], raising: [], lowering: [] };
   }
 
+  const age = given("age");
+  if (model === "heart" && age !== undefined && (age < HEART_AGE_RANGE[0] || age > HEART_AGE_RANGE[1])) {
+    return notApplicable(model, `The heart-disease estimate is only available for ages ${HEART_AGE_RANGE[0]} to ${HEART_AGE_RANGE[1]}, the range covered by the study.`);
+  }
+
   let z = spec.intercept;
   const assumed: string[] = [];
+  const clamped: string[] = [];
   const factors: Factor[] = [];
   for (const f of spec.features) {
     const v = given(f.id);
     if (v === undefined) assumed.push(f.id);
+    else if (f.kind === "continuous" && f.id !== "age" && (v < f.lo || v > f.hi)) clamped.push(f.id);
     const x = Math.min(f.hi, Math.max(f.lo, v ?? f.median));
     const effect = f.coef * ((x - f.mean) / f.std);
     z += effect;
@@ -99,6 +117,7 @@ export function assessRisk(model: ModelId, inputs: RiskInputs): RiskResult {
     baseRate: spec.baseRate,
     relativeToAverage: risk / spec.baseRate,
     assumed,
+    clamped,
     raising: byEffect.filter((f) => f.effect > 0.05).slice(0, 3),
     lowering: byEffect.filter((f) => f.effect < -0.05).reverse().slice(0, 2),
   };

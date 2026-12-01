@@ -25,10 +25,20 @@ export async function POST(req: NextRequest) {
       .join(" ")
       .slice(0, 600);
 
-    const found = retrieve(query, 3);
+    // Two passages can come from the same health topic. Number by topic so each source is listed and cited once.
+    const topics = new Map<string, { title: string; url: string; text: string }>();
+    // The counsellor persona is told never to mention medication, but MedlinePlus pages on depression and anxiety do.
+    // Same persona test as /api/ai-chat; for these doctors the chat stays exactly as it was, without references.
+    const isCounsellor = /mental health|maya|counsell?or/i.test(doctorPrompt ?? "");
+    for (const s of isCounsellor ? [] : retrieve(query, 3)) {
+      const t = topics.get(s.url);
+      if (t) t.text += `\n${s.text}`;
+      else topics.set(s.url, { title: s.title, url: s.url, text: s.text });
+    }
+    const found = Array.from(topics.values());
 
     const referenceBlock = found.length
-      ? `\n\nReference material from MedlinePlus (U.S. National Library of Medicine). Use it where it is relevant to the patient's latest question and cite the passage you used with its number, like [1]. Never invent a citation. If the references do not cover the question, answer from general medical knowledge without citing.\n` +
+      ? `\n\nReference material from MedlinePlus (U.S. National Library of Medicine). Use it where it is relevant to the patient's latest question and cite the reference you used with its number, like [1]. Never invent a citation. If the references do not cover the question, answer from general medical knowledge without citing.\n` +
         found.map((s, i) => `[${i + 1}] ${s.title}: ${s.text}`).join("\n\n")
       : "";
 

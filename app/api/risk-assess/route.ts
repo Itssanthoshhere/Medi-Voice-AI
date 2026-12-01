@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ageToBrfssGroup, assessRisk } from "@/lib/risk-model/predict";
+import { ageToBrfssGroup, assessRisk, notApplicable } from "@/lib/risk-model/predict";
 
 // Plausible human ranges. Anything outside is rejected rather than silently clipped.
 const RANGES: Record<string, [number, number]> = {
@@ -50,14 +50,26 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const heart = assessRisk("heart", input);
-    const diabetes = assessRisk("diabetes", {
+    // Both models predict who will DEVELOP the condition, so a person who already has it gets no estimate.
+    const heart =
+      input.heartDisease === 1
+        ? notApplicable("heart", "You reported existing heart disease. This estimate is for people who have not had it yet.")
+        : assessRisk("heart", input);
+    const diabetes = input.diabetes === 1
+      ? notApplicable("diabetes", "You reported an existing diabetes diagnosis. This estimate is for developing diabetes, so it does not apply.")
+      : assessRisk("diabetes", {
       Age: input.age === undefined ? undefined : ageToBrfssGroup(input.age),
       Sex: input.male,
       BMI: input.BMI,
+      // The survey question is "told you have high blood pressure". One reading counts only well into the diagnostic
+      // range (140/90), and taking blood-pressure medication counts too. A normal reading on medication is still "high".
       HighBP:
         input.highBP ??
-        (input.sysBP === undefined ? undefined : input.sysBP >= 130 || (input.diaBP ?? 0) >= 80 ? 1 : 0),
+        (input.BPMeds === 1 || (input.sysBP ?? 0) >= 140 || (input.diaBP ?? 0) >= 90
+          ? 1
+          : input.sysBP === undefined
+            ? undefined
+            : 0),
       HighChol: input.highChol ?? (input.totChol === undefined ? undefined : input.totChol >= 240 ? 1 : 0),
       GenHlth: gh,
       HeartDiseaseorAttack: input.heartDisease,
