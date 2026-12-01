@@ -3,7 +3,7 @@
 import { createRetriever, DEFAULT_PARAMS, RetrieverParams } from "../../lib/rag/retrieve";
 
 // The untuned starting point (no filter, no lexicon). DEFAULT_PARAMS is the tuned setting that ships.
-const FIRST_VERSION: RetrieverParams = { k1: 1.5, b: 0.75, titleRepeat: 3, minCoverage: 0, lexicon: false };
+const FIRST_VERSION: RetrieverParams = { k1: 1.5, b: 0.75, titleRepeat: 3, titleBonus: 0, minCoverage: 0, lexicon: false };
 
 const IN_SCOPE: { q: string; want: string[] }[] = [
   { q: "what is high blood pressure and how is it treated", want: ["High Blood Pressure"] },
@@ -105,8 +105,9 @@ for (const titleRepeat of [1, 2, 3])
   for (const k1 of [1.2, 1.5, 2.0])
     for (const b of [0.5, 0.75, 0.9])
       for (const minCoverage of [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4])
+        for (const titleBonus of [0, 0.25, 0.5, 1, 2])
         for (const lexicon of [false, true]) {
-          const params = { k1, b, titleRepeat, minCoverage, lexicon };
+          const params = { k1, b, titleRepeat, titleBonus, minCoverage, lexicon };
           const r = evaluate(params, DEV);
           const score = r.hit3 + r.mrr - 1.5 * r.falsePos;
           if (!best || score > best.score) best = { params, score };

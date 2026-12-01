@@ -53,6 +53,27 @@ Most common mistakes are between clinically similar conditions, which is reassur
 - cholecystitis → gallstone (34)
 - acute bronchitis → chronic obstructive pulmonary disease (copd) (32)
 
+## Typing symptoms in your own words
+
+People do not think in "eye redness" or "coryza", so the card accepts free text ("my eyes are red and itchy, I have a
+headache") and matches it to the model's symptoms (`/api/symptom-extract`). The list itself cannot grow: only 328 of the
+dataset's 377 symptom columns ever occur in any case, and 308 survive our cleaning.
+
+Two layers, both checked against the model's symptom list (anything else is discarded):
+1. **AI model** (the app's existing OpenRouter connection, no new key) picks the closest names, ignoring symptoms the
+   person denies ("no fever").
+2. **Keyword fallback** (`lib/symptom-model/extract.ts`) when the AI is unavailable: a dictionary of everyday wording
+   plus word matching against the names, with negation handled. It never needs a key.
+
+Whichever way it is understood, the matches show as removable chips, so the person can see and correct them. The raw
+words also go through the emergency red-flag check, so "crushing chest pain" warns even if no symptom matched.
+
+`npx tsx scripts/check-symptom-extract.ts` tests the keyword layer (the AI layer needs a live key). On 26 phrases used
+while building it, 26 are exactly right. On a separate set of 20 phrases written beforehand and scored once, **18 were
+exactly right, precision 100% and recall 94%**; the two misses were then added to the dictionary. Known limits:
+negation is clause-based (a negator cancels symptoms after it in the same clause), the dictionary covers about a
+hundred phrasings, and the AI layer's accuracy has not been measured here.
+
 ## Limitations (please read)
 
 - The data is **augmented/synthetic-style**, not real patient records. Accuracy here says the model learned the dataset,
