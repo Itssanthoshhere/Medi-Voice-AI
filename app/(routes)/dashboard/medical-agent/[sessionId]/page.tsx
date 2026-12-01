@@ -11,6 +11,7 @@ import {
   Send,
   Loader2,
   Volume2,
+  BookOpen,
   VolumeX,
   Mic,
   MicOff,
@@ -97,6 +98,7 @@ export default function MedicalVoiceAgentPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
   const [isAudioEnabled, setIsAudioEnabled] = useState(true);
+  const [useReferences, setUseReferences] = useState(true);
   const [speakingMessageIndex, setSpeakingMessageIndex] = useState<
     number | null
   >(null);
@@ -514,7 +516,7 @@ export default function MedicalVoiceAgentPage() {
     setIsSending(true);
 
     try {
-      const res = await axios.post("/api/ai-chat", {
+      const res = await axios.post(useReferences ? "/api/rag-chat" : "/api/ai-chat", {
         messages: updatedMessages,
         doctorPrompt: doctor.agentPrompt,
         notes: session?.notes || "",
@@ -522,7 +524,7 @@ export default function MedicalVoiceAgentPage() {
 
       const aiReplyText =
         res.data?.result || "I apologize, could you repeat that?";
-      const aiMsg: Message = { role: "assistant", content: aiReplyText };
+      const aiMsg: Message = { role: "assistant", content: aiReplyText, sources: res.data?.sources };
 
       const finalMessages = [...updatedMessages, aiMsg];
       setMessages(finalMessages);
@@ -932,6 +934,21 @@ CONVERSATION FLOW:
               <span className="hidden sm:inline">Generate</span> Report
             </Button>
           ) : null}
+
+          {/* Medical references toggle */}
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setUseReferences(!useReferences)}
+            className="border-gray-300 text-gray-700 hover:bg-gray-100"
+            title={
+              useReferences
+                ? "Answers use MedlinePlus references (click to turn off)"
+                : "Answers use the AI model only (click to use MedlinePlus references)"
+            }
+          >
+            <BookOpen className={`w-4 h-4 ${useReferences ? "text-primary" : "text-gray-400"}`} />
+          </Button>
 
           {/* Audio toggle button */}
           <Button
