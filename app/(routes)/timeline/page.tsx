@@ -1,5 +1,6 @@
 "use client";
 
+import RiskAssessmentCard from "@/components/RiskAssessmentCard";
 import { useState, useEffect, useMemo } from "react";
 import { useUser } from "@clerk/nextjs";
 import axios from "axios";
@@ -522,6 +523,9 @@ export default function TimelinePage() {
           })}
         </div>
       )}
+
+      {/* Personal health risk estimate (ML) */}
+      <RiskAssessmentCard />
 
       {/* Global SOAP Report Modal */}
       <MedicalReportDialog
