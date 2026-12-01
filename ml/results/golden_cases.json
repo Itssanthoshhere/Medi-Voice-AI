@@ -1,0 +1,590 @@
+[
+ {
+  "symptoms": [
+   "facial pain",
+   "peripheral edema",
+   "neck mass",
+   "jaw swelling"
+  ],
+  "top3": [
+   [
+    "sialoadenitis",
+    0.7267
+   ],
+   [
+    "jaw disorder",
+    0.2718
+   ],
+   [
+    "tooth disorder",
+    0.0005
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "abnormal appearing skin",
+   "foot or toe pain",
+   "hand or finger lump or mass",
+   "sinus congestion",
+   "skin on arm or hand looks infected"
+  ],
+  "top3": [
+   [
+    "paronychia",
+    1.0
+   ],
+   [
+    "ingrown toe nail",
+    0.0
+   ],
+   [
+    "ganglion cyst",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "vomiting",
+   "frequent urination",
+   "low back pain",
+   "side pain"
+  ],
+  "top3": [
+   [
+    "kidney stone",
+    0.6354
+   ],
+   [
+    "pyelonephritis",
+    0.3635
+   ],
+   [
+    "pain after an operation",
+    0.0006
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "skin swelling",
+   "acne or pimples",
+   "skin growth",
+   "irregular appearing scalp",
+   "too little hair"
+  ],
+  "top3": [
+   [
+    "alopecia",
+    0.9982
+   ],
+   [
+    "fungal infection of the skin",
+    0.0004
+   ],
+   [
+    "seborrheic dermatitis",
+    0.0003
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "sore throat",
+   "cough",
+   "nasal congestion",
+   "ear pain",
+   "difficulty breathing",
+   "coryza",
+   "sinus congestion",
+   "painful sinuses"
+  ],
+  "top3": [
+   [
+    "nose disorder",
+    0.9986
+   ],
+   [
+    "acute sinusitis",
+    0.0014
+   ],
+   [
+    "chronic sinusitis",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "blood in stool",
+   "sharp abdominal pain",
+   "vomiting",
+   "nausea",
+   "diarrhea",
+   "decreased appetite",
+   "chills",
+   "fluid retention"
+  ],
+  "top3": [
+   [
+    "infectious gastroenteritis",
+    0.5638
+   ],
+   [
+    "noninfectious gastroenteritis",
+    0.4362
+   ],
+   [
+    "diabetic ketoacidosis",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "hoarse voice",
+   "cough",
+   "difficulty in swallowing",
+   "sharp abdominal pain",
+   "nausea",
+   "burning abdominal pain"
+  ],
+  "top3": [
+   [
+    "gastroesophageal reflux disease (gerd)",
+    0.9999
+   ],
+   [
+    "esophagitis",
+    0.0001
+   ],
+   [
+    "stomach cancer",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "hand or finger pain",
+   "back pain",
+   "foot or toe pain",
+   "paresthesia",
+   "ache all over"
+  ],
+  "top3": [
+   [
+    "complex regional pain syndrome",
+    1.0
+   ],
+   [
+    "ankylosing spondylitis",
+    0.0
+   ],
+   [
+    "brachial neuritis",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "sore throat",
+   "cough",
+   "fever",
+   "skin rash"
+  ],
+  "top3": [
+   [
+    "mononucleosis",
+    0.4359
+   ],
+   [
+    "strep throat",
+    0.2322
+   ],
+   [
+    "oral thrush (yeast infection)",
+    0.1721
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "skin swelling",
+   "hand or finger swelling",
+   "skin lesion",
+   "foot or toe pain",
+   "leg swelling",
+   "foot or toe swelling"
+  ],
+  "top3": [
+   [
+    "pyogenic skin infection",
+    1.0
+   ],
+   [
+    "gout",
+    0.0
+   ],
+   [
+    "athlete's foot",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "blood in stool",
+   "nausea",
+   "lower abdominal pain",
+   "pain of the anus",
+   "burning abdominal pain",
+   "constipation"
+  ],
+  "top3": [
+   [
+    "chronic constipation",
+    0.9968
+   ],
+   [
+    "ileus",
+    0.0029
+   ],
+   [
+    "diverticulitis",
+    0.0004
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "sore throat",
+   "cough",
+   "nasal congestion",
+   "headache",
+   "wheezing",
+   "difficulty breathing",
+   "coryza"
+  ],
+  "top3": [
+   [
+    "acute bronchitis",
+    0.9982
+   ],
+   [
+    "acute bronchospasm",
+    0.001
+   ],
+   [
+    "pneumonia",
+    0.0003
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "shortness of breath",
+   "sharp chest pain",
+   "bones are painful",
+   "side pain",
+   "rib pain",
+   "hurts to breath"
+  ],
+  "top3": [
+   [
+    "fracture of the rib",
+    0.9996
+   ],
+   [
+    "pleural effusion",
+    0.0004
+   ],
+   [
+    "pneumothorax",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "depressive or psychotic symptoms",
+   "sharp chest pain",
+   "dizziness",
+   "abusing alcohol",
+   "antisocial behavior"
+  ],
+  "top3": [
+   [
+    "alcohol withdrawal",
+    1.0
+   ],
+   [
+    "drug abuse",
+    0.0
+   ],
+   [
+    "alcohol intoxication",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "skin lesion",
+   "acne or pimples",
+   "skin growth",
+   "irregular appearing scalp",
+   "skin dryness, peeling, scaliness, or roughness",
+   "skin irritation"
+  ],
+  "top3": [
+   [
+    "skin disorder",
+    0.5027
+   ],
+   [
+    "fungal infection of the hair",
+    0.2808
+   ],
+   [
+    "skin polyp",
+    0.2159
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "vomiting",
+   "nausea",
+   "burning abdominal pain",
+   "chills",
+   "constipation"
+  ],
+  "top3": [
+   [
+    "diverticulitis",
+    0.9961
+   ],
+   [
+    "ischemia of the bowel",
+    0.0012
+   ],
+   [
+    "chronic constipation",
+    0.0007
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "depressive or psychotic symptoms",
+   "sharp abdominal pain",
+   "diarrhea"
+  ],
+  "top3": [
+   [
+    "diabetic ketoacidosis",
+    0.9452
+   ],
+   [
+    "diverticulitis",
+    0.0044
+   ],
+   [
+    "gastritis",
+    0.004
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "hip pain",
+   "headache",
+   "arm pain",
+   "low back pain",
+   "problems with movement",
+   "loss of sensation",
+   "paresthesia"
+  ],
+  "top3": [
+   [
+    "spinal stenosis",
+    1.0
+   ],
+   [
+    "spondylolisthesis",
+    0.0
+   ],
+   [
+    "neuralgia",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "sharp abdominal pain",
+   "vomiting",
+   "back pain",
+   "burning abdominal pain",
+   "lower body pain",
+   "upper abdominal pain",
+   "regurgitation.1"
+  ],
+  "top3": [
+   [
+    "gallstone",
+    0.6713
+   ],
+   [
+    "cholecystitis",
+    0.3286
+   ],
+   [
+    "acute pancreatitis",
+    0.0001
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "lower abdominal pain",
+   "pelvic pain",
+   "heartburn",
+   "pain or soreness of breast",
+   "absence of menstruation",
+   "long menstrual periods"
+  ],
+  "top3": [
+   [
+    "idiopathic absence of menstruation",
+    1.0
+   ],
+   [
+    "polycystic ovarian syndrome (pcos)",
+    0.0
+   ],
+   [
+    "idiopathic irregular menstrual cycle",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "skin swelling",
+   "abnormal appearing skin",
+   "pain in eye",
+   "eye redness",
+   "eye burns or stings",
+   "mass on eyelid"
+  ],
+  "top3": [
+   [
+    "stye",
+    1.0
+   ],
+   [
+    "chronic glaucoma",
+    0.0
+   ],
+   [
+    "chalazion",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "lip swelling",
+   "pain in eye",
+   "eye redness",
+   "itchiness of eye",
+   "swollen eye"
+  ],
+  "top3": [
+   [
+    "cornea infection",
+    0.9945
+   ],
+   [
+    "conjunctivitis",
+    0.0022
+   ],
+   [
+    "conjunctivitis due to virus",
+    0.0012
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "hoarse voice",
+   "vomiting",
+   "wheezing",
+   "pulling at ears"
+  ],
+  "top3": [
+   [
+    "croup",
+    0.9994
+   ],
+   [
+    "acute bronchiolitis",
+    0.0006
+   ],
+   [
+    "viral exanthem",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "restlessness",
+   "ear pain",
+   "jaw swelling",
+   "neck swelling",
+   "gum pain",
+   "mouth pain"
+  ],
+  "top3": [
+   [
+    "dental caries",
+    1.0
+   ],
+   [
+    "tooth abscess",
+    0.0
+   ],
+   [
+    "tooth disorder",
+    0.0
+   ]
+  ]
+ },
+ {
+  "symptoms": [
+   "throat swelling",
+   "abnormal appearing skin",
+   "foot or toe swelling",
+   "fluid retention"
+  ],
+  "top3": [
+   [
+    "lymphedema",
+    0.9998
+   ],
+   [
+    "envenomation from spider or animal bite",
+    0.0002
+   ],
+   [
+    "drug reaction",
+    0.0
+   ]
+  ]
+ }
+]

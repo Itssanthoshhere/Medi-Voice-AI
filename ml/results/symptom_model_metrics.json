@@ -1,0 +1,180 @@
+{
+ "data": {
+  "rows_raw": 246945,
+  "rows_after_dedup": 189647,
+  "diseases_raw": 773,
+  "min_rows_per_disease": 50,
+  "rows_used": 184454,
+  "diseases_used": 413,
+  "symptoms_used": 308,
+  "train": 132806,
+  "val": 14757,
+  "test": 36891
+ },
+ "seed": 42,
+ "results": {
+  "majority": {
+   "top1": 0.006614079314738012,
+   "top3": 0.019842237944214035,
+   "top5": 0.03304328969125261,
+   "macro_f1": 3.18189864805169e-05,
+   "ece": 1.0462008291013854e-05,
+   "seconds": 0.0
+  },
+  "nb": {
+   "top1": 0.8427529749803475,
+   "top3": 0.9539182998563335,
+   "top5": 0.9778536770486026,
+   "macro_f1": 0.8346684644508908,
+   "ece": 0.017852565544624128,
+   "seconds": 13.9,
+   "reveal_2_3_symptoms": {
+    "top1": 0.45605812695859566,
+    "top3": 0.7207354613272692,
+    "n": 36059
+   }
+  },
+  "lr": {
+   "top1": 0.8390935458512916,
+   "top3": 0.9535659103846467,
+   "top5": 0.9780434252256648,
+   "macro_f1": 0.8319357572409172,
+   "ece": 0.031180873152719547,
+   "seconds": 216.4,
+   "reveal_2_3_symptoms": {
+    "top1": 0.4525083890290912,
+    "top3": 0.7212901078787542,
+    "n": 36059
+   }
+  },
+  "rf": {
+   "top1": 0.814344962185899,
+   "top3": 0.9437532189422895,
+   "top5": 0.971619094087989,
+   "macro_f1": 0.7986275001802428,
+   "ece": 0.27521413149013596,
+   "seconds": 28.2,
+   "reveal_2_3_symptoms": {
+    "top1": 0.4568346321306747,
+    "top3": 0.7270861643417732,
+    "n": 36059
+   }
+  },
+  "mlp": {
+   "top1": 0.8357865061939226,
+   "top3": 0.9522918869100865,
+   "top5": 0.9777181426364154,
+   "macro_f1": 0.8275887735175886,
+   "ece": 0.03412657064271831,
+   "seconds": 207.0,
+   "reveal_2_3_symptoms": {
+    "top1": 0.4506780554091905,
+    "top3": 0.7200976177930614,
+    "n": 36059
+   }
+  },
+  "lr_thin": {
+   "top1": 0.8381719118484183,
+   "top3": 0.9521292456154618,
+   "top5": 0.97649833292673,
+   "macro_f1": 0.8383479385706015,
+   "ece": 0.014835427126406599,
+   "seconds": 608.4,
+   "reveal_2_3_symptoms": {
+    "top1": 0.4924706730635902,
+    "top3": 0.757064810449541,
+    "n": 36059
+   }
+  }
+ },
+ "export": {
+  "model": "lr_thin",
+  "temperature": 0.75,
+  "top1": 0.8381719118484183,
+  "top3": 0.9521292456154618,
+  "ece_full_cases": 0.018471908829947696,
+  "reveal_2_5": {
+   "top1": 0.615075293269364,
+   "top3": 0.8319698272275993,
+   "ece": 0.031643332887741855,
+   "n": 36059
+  },
+  "most_confused": [
+   {
+    "true": "noninfectious gastroenteritis",
+    "predicted": "infectious gastroenteritis",
+    "count": 72
+   },
+   {
+    "true": "infectious gastroenteritis",
+    "predicted": "noninfectious gastroenteritis",
+    "count": 42
+   },
+   {
+    "true": "pneumonia",
+    "predicted": "acute bronchospasm",
+    "count": 38
+   },
+   {
+    "true": "skin polyp",
+    "predicted": "skin disorder",
+    "count": 38
+   },
+   {
+    "true": "dry eye of unknown cause",
+    "predicted": "corneal disorder",
+    "count": 35
+   },
+   {
+    "true": "schizophrenia",
+    "predicted": "psychotic disorder",
+    "count": 34
+   },
+   {
+    "true": "cholecystitis",
+    "predicted": "gallstone",
+    "count": 34
+   },
+   {
+    "true": "acute bronchitis",
+    "predicted": "chronic obstructive pulmonary disease (copd)",
+    "count": 32
+   },
+   {
+    "true": "pyelonephritis",
+    "predicted": "kidney stone",
+    "count": 32
+   },
+   {
+    "true": "kidney stone",
+    "predicted": "pyelonephritis",
+    "count": 32
+   },
+   {
+    "true": "spontaneous abortion",
+    "predicted": "vaginal cyst",
+    "count": 31
+   },
+   {
+    "true": "marijuana abuse",
+    "predicted": "personality disorder",
+    "count": 29
+   },
+   {
+    "true": "schizophrenia",
+    "predicted": "personality disorder",
+    "count": 28
+   },
+   {
+    "true": "spinal stenosis",
+    "predicted": "degenerative disc disease",
+    "count": 27
+   },
+   {
+    "true": "skin polyp",
+    "predicted": "seborrheic keratosis",
+    "count": 25
+   }
+  ]
+ }
+}
