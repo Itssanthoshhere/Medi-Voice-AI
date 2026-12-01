@@ -34,6 +34,9 @@ check("no sources line leaves the text alone", splitSources("Plain answer.", 3).
 const d = splitSources("Rest well.\nSources used: [1]\n\nAny medication change must be confirmed with a doctor.", 3);
 check("sources line removed even when a disclaimer follows", !/sources used/i.test(d.text) && d.text.endsWith("with a doctor.") && JSON.stringify(d.cited) === "[1]");
 check("a sentence containing the words is not cut", splitSources("Please check the sources used in the study for details.", 3).text === "Please check the sources used in the study for details.");
+const inline = splitSources("Please see a doctor if it lasts. Sources used: [1][2]", 3);
+check("marker at the end of a sentence is removed", inline.text === "Please see a doctor if it lasts." && JSON.stringify(inline.cited) === "[1,2]");
+check("bold marker mid-line is removed", !/sources/i.test(splitSources("Rest well. **Sources used:** [1] Any change needs a doctor.", 3).text));
 check("a plain Sources: line is also removed", !/sources/i.test(splitSources("Rest well.\n\nSources: [1]", 3).text));
 
 console.log(bad === 0 ? "OK: retrieval checks pass" : `FAIL: ${bad} checks`);
