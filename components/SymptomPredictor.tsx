@@ -22,6 +22,8 @@ export default function SymptomPredictor() {
   const [error, setError] = useState("");
   const [results, setResults] = useState<Prediction[] | null>(null);
   const [emergency, setEmergency] = useState(false);
+  const [text, setText] = useState("");
+  const [note, setNote] = useState("");
 
   useEffect(() => {
     axios
@@ -54,10 +56,36 @@ export default function SymptomPredictor() {
   const run = async () => {
     setLoading(true);
     setError("");
+    setNote("");
     try {
-      const res = await axios.post("/api/symptom-predict", { symptoms: selected });
+      let symptoms = selected;
+      let emergencyInText = false;
+      if (text.trim()) {
+        // Understand what the person typed. The words become chips, so they can see and correct what was understood.
+        const ex = await axios.post("/api/symptom-extract", { text });
+        symptoms = Array.from(new Set([...selected, ...(ex.data.symptoms as string[])])).slice(0, maxSymptoms);
+        emergencyInText = Boolean(ex.data.emergency);
+        setSelected(symptoms);
+        setText("");
+        setNote(
+          ex.data.method === "ai"
+            ? "Understood from your words. Remove anything that is wrong or add more below."
+            : "Matched from your words by keywords. Remove anything that is wrong or add more below.",
+        );
+      }
+      if (symptoms.length < 2) {
+        setResults(null);
+        setEmergency(emergencyInText);
+        setError(
+          symptoms.length === 0
+            ? "I could not match that to a symptom I know. Try other words, or search the list below."
+            : "I understood one symptom. Please describe another so the result is meaningful.",
+        );
+        return;
+      }
+      const res = await axios.post("/api/symptom-predict", { symptoms });
       setResults(res.data.predictions);
-      setEmergency(Boolean(res.data.emergency));
+      setEmergency(emergencyInText || Boolean(res.data.emergency));
     } catch (e: any) {
       setError(e?.response?.data?.error || "Prediction failed. Please try again.");
     } finally {
@@ -76,18 +104,33 @@ export default function SymptomPredictor() {
             ML Symptom <span className="italic font-serif font-normal text-[#a4161a]">Predictor</span>
           </h2>
           <p className="text-xs sm:text-sm text-gray-500 mt-1">
-            Search and add at least 2 symptoms. A machine-learning model trained on a public disease-symptom dataset ranks the
-            conditions they most resemble.
+            Describe how you feel in your own words. We match it to the closest symptoms, then a machine-learning model
+            trained on a public disease-symptom dataset ranks the conditions they most resemble.
           </p>
         </div>
       </div>
+
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && !loading && (text.trim() || selected.length >= 2)) {
+            e.preventDefault();
+            run();
+          }
+        }}
+        rows={2}
+        maxLength={500}
+        placeholder="e.g. my eyes are red and itchy, I have a headache and feel dizzy"
+        className="w-full px-4 py-3 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-[#a4161a] resize-none"
+      />
 
       <div className="relative">
         <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Type a symptom, e.g. fever, cough, back pain"
+          placeholder="Or search the symptom list, e.g. fever, cough, back pain"
           className="w-full pl-9 pr-3 py-3 text-sm rounded-xl border border-gray-300 focus:outline-none focus:border-[#a4161a]"
         />
         {matches.length > 0 && (
@@ -106,6 +149,8 @@ export default function SymptomPredictor() {
           </ul>
         )}
       </div>
+
+      {note && <p className="text-xs text-gray-500">{note}</p>}
 
       {selected.length > 0 && (
         <div className="flex flex-wrap gap-2">
@@ -127,7 +172,7 @@ export default function SymptomPredictor() {
         <button
           type="button"
           onClick={run}
-          disabled={selected.length < 2 || loading}
+          disabled={(selected.length < 2 && !text.trim()) || loading}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-[#a4161a] hover:bg-[#8b1116] disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -143,7 +188,7 @@ export default function SymptomPredictor() {
       {emergency && (
         <div className="flex items-start gap-2 p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-800">
           <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
-          One of your symptoms can be a medical emergency. If it is severe, sudden or getting worse, call emergency
+          What you describe can be a medical emergency. If it is severe, sudden or getting worse, call emergency
           services now instead of relying on this tool.
         </div>
       )}

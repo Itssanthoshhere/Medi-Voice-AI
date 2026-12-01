@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { retrieve } from "@/lib/rag/retrieve";
+import { splitSources } from "@/lib/rag/citations";
 import { POST as aiChat } from "../ai-chat/route";
 
 type ChatMessage = { role: string; content: string };
@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
     const found = Array.from(topics.values());
 
     const referenceBlock = found.length
-      ? `\n\nReference material from MedlinePlus (U.S. National Library of Medicine). Use it where it is relevant to the patient's latest question and cite the reference you used with its number, like [1]. Never invent a citation. If the references do not cover the question, answer from general medical knowledge without citing.\n` +
+      ? `\n\nReference material from MedlinePlus (U.S. National Library of Medicine). Use it where it is relevant to the patient's latest question. Never invent a citation. If the references do not cover the question, answer from general medical knowledge. Finish your reply with one last line that names the references you relied on, exactly like "Sources used: [1][3]", or "Sources used: none" if you did not use any.\n` +
         found.map((s, i) => `[${i + 1}] ${s.title}: ${s.text}`).join("\n\n")
       : "";
 
@@ -52,15 +53,10 @@ export async function POST(req: NextRequest) {
     const data = await upstream.json();
     if (!upstream.ok) return NextResponse.json(data, { status: upstream.status });
 
-    const reply: string = data.result ?? "";
-    const sources = found.map((s, i) => ({
-      n: i + 1,
-      title: s.title,
-      url: s.url,
-      cited: reply.includes(`[${i + 1}]`),
-    }));
+    const { text, cited } = splitSources(data.result ?? "", found.length);
+    const sources = found.map((s, i) => ({ n: i + 1, title: s.title, url: s.url, cited: cited.includes(i + 1) }));
 
-    return NextResponse.json({ result: reply, sources, source: "MedlinePlus, U.S. National Library of Medicine" });
+    return NextResponse.json({ result: text, sources, source: "MedlinePlus, U.S. National Library of Medicine" });
   } catch (error) {
     console.error("Error in rag-chat route:", error);
     return NextResponse.json({ error: "Failed to generate AI response" }, { status: 500 });
