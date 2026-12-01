@@ -37,7 +37,8 @@ const DEV: Case[] = [
 
 // Written before the matcher was finished and not used to tune it. Scored once, at the end: 18/20 exact, precision 100%,
 // recall 94%. The two misses ("eyes ... pink", "cannot swallow") were then added to the dictionary, so this set
-// now passes 20/20 and no longer measures unseen accuracy.
+// now score 19/20 ("eyes are watering and pink" still gives one symptom, because both phrases share "eyes") and no
+// longer measure unseen accuracy.
 const HELD_OUT: Case[] = [
   ["my eyes are watering and pink", ["lacrimation", "eye redness"]],
   ["blocked nose and a scratchy throat", ["nasal congestion", "sore throat"]],
@@ -59,6 +60,23 @@ const HELD_OUT: Case[] = [
   ["I never get headaches", []],
   ["heartburn after meals", ["heartburn"]],
   ["blood in my pee", ["blood in urine"]],
+];
+
+// Gaps found by code review: very common phrasings that matched nothing, itch in the wrong place, wrong negation.
+const REVIEW: Case[] = [
+  ["my head hurts", ["headache"]],
+  ["head pain", ["headache"]],
+  ["I have a migraine", ["headache"]],
+  ["trouble breathing", ["difficulty breathing", "shortness of breath"]],
+  ["breathing problems", ["difficulty breathing", "shortness of breath"]],
+  ["pain in my legs", ["leg pain"]],
+  ["pain in my back", ["back pain"]],
+  ["my throat is itchy", []],
+  ["my ears are itchy", ["itchy ear(s)"]],
+  ["itchy skin", ["itching of skin"]],
+  ["not only a fever but also a cough", ["fever", "cough"]],
+  ["I'm not sure if this is chest pain", ["sharp chest pain"]],
+  ["no fever", []],
 ];
 
 let bad = 0;
@@ -89,6 +107,7 @@ function score(cases: Case[], label: string, verbose: boolean) {
 }
 
 score(DEV, "tuning set   ", true);
+score(REVIEW, "review fixes  ", true);
 if (process.argv.includes("--held-out")) score(HELD_OUT, "held-out set ", true);
 console.log(bad === 0 ? "OK: structural checks pass" : `FAIL: ${bad} structural checks`);
 process.exit(bad === 0 ? 0 : 1);

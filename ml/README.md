@@ -70,7 +70,7 @@ words also go through the emergency red-flag check, so "crushing chest pain" war
 
 `npx tsx scripts/check-symptom-extract.ts` tests the keyword layer (the AI layer needs a live key). On 26 phrases used
 while building it, 26 are exactly right. On a separate set of 20 phrases written beforehand and scored once, **18 were
-exactly right, precision 100% and recall 94%**; the two misses were then added to the dictionary. Known limits:
+exactly right, precision 100% and recall 94%**; the two misses were then added to the dictionary and the set now scores 19/20 (two phrases that share one word, as in "eyes are watering and pink", can still lose one). Known limits:
 negation is clause-based (a negator cancels symptoms after it in the same clause), the dictionary covers about a
 hundred phrasings, and the AI layer's accuracy has not been measured here.
 

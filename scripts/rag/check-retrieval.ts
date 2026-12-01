@@ -30,6 +30,11 @@ check("none means none", splitSources("General advice.\nSources used: none", 3).
 check("inline citation without the line", JSON.stringify(splitSources("This is GERD [2].", 3).cited) === "[2]");
 check("numbers beyond the references are ignored", splitSources("x\nSources used: [7]", 3).cited.length === 0);
 check("no sources line leaves the text alone", splitSources("Plain answer.", 3).text === "Plain answer.");
+// The doctor prompt asks for a disclaimer, which can come after the sources line.
+const d = splitSources("Rest well.\nSources used: [1]\n\nAny medication change must be confirmed with a doctor.", 3);
+check("sources line removed even when a disclaimer follows", !/sources used/i.test(d.text) && d.text.endsWith("with a doctor.") && JSON.stringify(d.cited) === "[1]");
+check("a sentence containing the words is not cut", splitSources("Please check the sources used in the study for details.", 3).text === "Please check the sources used in the study for details.");
+check("a plain Sources: line is also removed", !/sources/i.test(splitSources("Rest well.\n\nSources: [1]", 3).text));
 
 console.log(bad === 0 ? "OK: retrieval checks pass" : `FAIL: ${bad} checks`);
 process.exit(bad === 0 ? 0 : 1);

@@ -28,15 +28,19 @@ export async function POST(req: NextRequest) {
     let symptoms: string[] = [];
     let method: "ai" | "keywords" = "keywords";
     try {
-      const completion = await openai.chat.completions.create({
-        model: "openai/gpt-4o-mini",
-        temperature: 0,
-        max_tokens: 200,
-        messages: [
-          { role: "system", content: INSTRUCTIONS },
-          { role: "user", content: text },
-        ],
-      });
+      // Bounded on purpose: if the AI service hangs, give up quickly so the keyword matcher below still answers.
+      const completion = await openai.chat.completions.create(
+        {
+          model: "openai/gpt-4o-mini",
+          temperature: 0,
+          max_tokens: 200,
+          messages: [
+            { role: "system", content: INSTRUCTIONS },
+            { role: "user", content: text },
+          ],
+        },
+        { timeout: 8000, maxRetries: 0 },
+      );
       symptoms = parseLlmSymptoms(completion.choices[0]?.message?.content ?? "", SYMPTOM_VOCABULARY, MAX_SYMPTOMS);
       if (symptoms.length) method = "ai";
     } catch (err) {

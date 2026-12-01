@@ -39,7 +39,7 @@ export const LEXICON: [RegExp, string[]][] = [
   [/\bchest (pain|hurts?|ache)\b|\bpain in (my |the )?chest\b/, ["sharp chest pain"]],
   [/\bchest (is )?(tight|heavy)\b|\btight(ness)? (in|of) (my |the )?chest\b|\bchest tightness\b/, ["chest tightness"]],
   [/\bchest (is )?burning\b|\bburning (in |of )?(my |the )?chest\b/, ["burning chest pain"]],
-  [/\b(racing|pounding|pounding|fluttering|skipping) heart\b|\bheart (is )?(racing|pounding|fluttering|skipping)\b|\bheart palpitations?\b/, ["palpitations"]],
+  [/\b(racing|pounding|fluttering|skipping) heart\b|\bheart (is )?(racing|pounding|fluttering|skipping)\b|\bheart palpitations?\b/, ["palpitations"]],
   [/\b(fast|rapid) heart ?(beat|rate)\b/, ["increased heart rate"]],
   [/\bacid reflux\b|\bacidity\b|\bheart ?burn\b/, ["heartburn"]],
   // digestion
@@ -77,6 +77,8 @@ export const LEXICON: [RegExp, string[]][] = [
   [/\bslurr?(ed|ing) (my )?(words|speech)\b|\bslurred\b/, ["slurring words"]],
   [/\b(trouble|difficulty|hard) (to )?(speak|speaking|talk|talking)\b|\bcan'?t speak\b|\bcan'?t talk\b/, ["difficulty speaking"]],
   [/\blower back (pain|ache|hurts?)\b|\bpain in (my )?lower back\b|\blower back\b/, ["low back pain"]],
+  [/\bmigraines?\b|\bhead ?aches?\b|\bhead (hurts?|pain|is (pounding|throbbing|aching|killing me))\b|\b(pounding|splitting|throbbing) head\b/, ["headache"]],
+  [/\b(trouble|difficulty|problems?|struggl\w*) (with )?breathing\b|\bbreathing (problems?|trouble|difficult\w*)\b/, ["difficulty breathing", "shortness of breath"]],
   // skin, hair, mouth
   [/\bitch(y|ing|iness)\b/, ["itching of skin"]],
   [/\brash(es)?\b|\bhives\b|\bwelts?\b|\bbreaking out\b/, ["skin rash"]],
@@ -109,6 +111,16 @@ export const LEXICON: [RegExp, string[]][] = [
 
 /** Words that turn a symptom around: "no fever", "don't have a cough". */
 const NEGATOR = /\b(no|not|without|never|nor|denies|denied|free of|don'?t|doesn'?t|didn'?t|haven'?t|hasn'?t|isn'?t|aren'?t)\b/g;
+/** Where an itch is, when it is not the skin. A null target means the model has no such symptom. */
+const ITCH_PLACES: [RegExp, string | null][] = [
+  [/\beyelids?\b/, "itchy eyelid"],
+  [/\beyes?\b/, "itchiness of eye"],
+  [/\bears?\b/, "itchy ear(s)"],
+  [/\bscalp\b/, "itchy scalp"],
+  [/\b(throat|nose|nostrils?|mouth)\b/, null],
+];
+/** Phrases with "no" or "not" that do not deny a symptom. */
+const NOT_A_DENIAL = /\b(not (sure|certain|only|really sure)|no idea|no doubt)\b/g;
 /** Names too vague to match on their words alone. */
 const SKIP_NAME = /^symptoms of |^problems with |\.\d$/;
 /** Words ignored when comparing a symptom name with the text. */
@@ -155,7 +167,9 @@ function matchClause(clause: string, vocab: string[], vocabSet: Set<string>): Hi
   }
 
   // 2. The symptom names themselves: every word of the name must appear close together.
-  const words = Array.from(masked.matchAll(/[a-z]+/g)).map((m) => ({ s: key(m[0]), at: m.index ?? 0 }));
+  const words = Array.from(masked.matchAll(/[a-z]+/g))
+    .filter((m) => !FILLER.has(m[0]))
+    .map((m) => ({ s: key(m[0]), at: m.index ?? 0 }));
   for (const { name, tokens } of entriesFor(vocab)) {
     const spots = tokens.map((t) => words.map((w, i) => (w.s === t ? i : -1)).filter((i) => i >= 0));
     if (spots.some((s) => s.length === 0)) continue;
@@ -178,12 +192,15 @@ function matchClause(clause: string, vocab: string[], vocabSet: Set<string>): Hi
       }),
   );
 
-  // "my eyes are red and itchy": the itch belongs to the eyes, not the skin.
-  const eyeItch = /\beye|\beyelid/.test(clause) && vocabSet.has("itchiness of eye");
-  const fixed = kept.map((h) => (eyeItch && h.name === "itching of skin" ? { ...h, name: "itchiness of eye" } : h));
+  // "my eyes are red and itchy": the itch belongs to that body part, not the skin. Unknown places (throat, nose) get no match.
+  const place = ITCH_PLACES.find(([re]) => re.test(clause));
+  const fixed = kept.flatMap((h) => {
+    if (h.name !== "itching of skin" || !place) return [h];
+    return place[1] && vocabSet.has(place[1]) ? [{ ...h, name: place[1] }] : [];
+  });
 
   // 4. Negation: a negator shortly before the symptom cancels it.
-  const negators = Array.from(masked.matchAll(NEGATOR)).map((m) => m.index ?? 0);
+  const negators = Array.from(masked.replace(NOT_A_DENIAL, (m) => " ".repeat(m.length)).matchAll(NEGATOR)).map((m) => m.index ?? 0);
   return fixed.filter((h) => !negators.some((n) => n < h.at && h.at - n <= 40));
 }
 
