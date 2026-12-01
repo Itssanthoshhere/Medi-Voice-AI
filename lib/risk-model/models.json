@@ -1,0 +1,242 @@
+{
+ "heart": {
+  "baseRate": 0.15191740412979352,
+  "intercept": -1.9806964244663476,
+  "features": [
+   {
+    "id": "age",
+    "label": "Age",
+    "unit": "years",
+    "kind": "continuous",
+    "median": 49.0,
+    "lo": 35.0,
+    "hi": 67.0,
+    "mean": 49.62507374631269,
+    "std": 8.531988545139187,
+    "coef": 0.5621233338367001
+   },
+   {
+    "id": "male",
+    "label": "Male sex",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.43215339233038347,
+    "std": 0.4953754513777622,
+    "coef": 0.2806695374310069
+   },
+   {
+    "id": "sysBP",
+    "label": "Systolic blood pressure",
+    "unit": "mmHg",
+    "kind": "continuous",
+    "median": 128.0,
+    "lo": 97.0,
+    "hi": 199.05500000000006,
+    "mean": 132.258221238938,
+    "std": 21.3426940220581,
+    "coef": 0.36124994929084775
+   },
+   {
+    "id": "diaBP",
+    "label": "Diastolic blood pressure",
+    "unit": "mmHg",
+    "kind": "continuous",
+    "median": 82.0,
+    "lo": 60.0,
+    "hi": 118.0,
+    "mean": 82.79498525073747,
+    "std": 11.586318535763313,
+    "coef": 0.006665373228601455
+   },
+   {
+    "id": "totChol",
+    "label": "Total cholesterol",
+    "unit": "mg/dL",
+    "kind": "continuous",
+    "median": 233.0,
+    "lo": 153.0,
+    "hi": 353.1100000000001,
+    "mean": 235.96953982300874,
+    "std": 42.33874292225344,
+    "coef": 0.08702881804802577
+   },
+   {
+    "id": "glucose",
+    "label": "Blood glucose",
+    "unit": "mg/dL",
+    "kind": "continuous",
+    "median": 78.0,
+    "lo": 56.0,
+    "hi": 172.11000000000013,
+    "mean": 80.83532153392323,
+    "std": 16.293375583514436,
+    "coef": 0.1211915761765383
+   },
+   {
+    "id": "BMI",
+    "label": "Body mass index",
+    "unit": "kg/m\u00b2",
+    "kind": "continuous",
+    "median": 25.4,
+    "lo": 18.0989,
+    "hi": 38.9422,
+    "mean": 25.790592153392243,
+    "std": 3.967363515635426,
+    "coef": 0.005526564895740276
+   },
+   {
+    "id": "heartRate",
+    "label": "Resting heart rate",
+    "unit": "bpm",
+    "kind": "continuous",
+    "median": 75.0,
+    "lo": 52.0,
+    "hi": 110.0,
+    "mean": 75.88997050147492,
+    "std": 11.743597502469889,
+    "coef": 0.004595270646256652
+   },
+   {
+    "id": "currentSmoker",
+    "label": "Current smoker",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.4911504424778761,
+    "std": 0.499921679197522,
+    "coef": 0.20358478938519
+   },
+   {
+    "id": "BPMeds",
+    "label": "On blood-pressure medication",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.028908554572271386,
+    "std": 0.16754954504508496,
+    "coef": 0.07044855301705295
+   },
+   {
+    "id": "diabetes",
+    "label": "Diagnosed diabetes",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.02654867256637168,
+    "std": 0.16076019579278672,
+    "coef": 0.050477228022545985
+   }
+  ]
+ },
+ "diabetes": {
+  "baseRate": 0.13933400346893723,
+  "intercept": -2.4042941368261834,
+  "features": [
+   {
+    "id": "Age",
+    "label": "Age group (1 = 18-24 ... 13 = 80+)",
+    "unit": "",
+    "kind": "ordinal",
+    "median": 8.0,
+    "lo": 1.0,
+    "hi": 13.0,
+    "mean": 8.03282678965626,
+    "std": 3.0513799829262274,
+    "coef": 0.4409710003742899
+   },
+   {
+    "id": "Sex",
+    "label": "Male sex",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.441013284452854,
+    "std": 0.4965083759498356,
+    "coef": 0.10497950644946855
+   },
+   {
+    "id": "BMI",
+    "label": "Body mass index",
+    "unit": "kg/m\u00b2",
+    "kind": "continuous",
+    "median": 27.0,
+    "lo": 18.0,
+    "hi": 50.0,
+    "mean": 28.282747950173448,
+    "std": 6.027151065803163,
+    "coef": 0.4833740401626563
+   },
+   {
+    "id": "HighBP",
+    "label": "High blood pressure",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.4289951907915484,
+    "std": 0.4949326389216626,
+    "coef": 0.36608336288417254
+   },
+   {
+    "id": "HighChol",
+    "label": "High cholesterol",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.42430424156417534,
+    "std": 0.49423693928600226,
+    "coef": 0.28647100421073146
+   },
+   {
+    "id": "GenHlth",
+    "label": "Self-rated general health (1 = excellent ... 5 = poor)",
+    "unit": "",
+    "kind": "ordinal",
+    "median": 2.0,
+    "lo": 1.0,
+    "hi": 5.0,
+    "mean": 2.5118357773573003,
+    "std": 1.0683754305962954,
+    "coef": 0.5701174528369335
+   },
+   {
+    "id": "HeartDiseaseorAttack",
+    "label": "Heart disease or heart attack",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.09424767423525701,
+    "std": 0.2921729798193578,
+    "coef": 0.07584716462254458
+   },
+   {
+    "id": "DiffWalk",
+    "label": "Difficulty walking or climbing stairs",
+    "unit": "",
+    "kind": "binary",
+    "median": 0.0,
+    "lo": 0.0,
+    "hi": 1.0,
+    "mean": 0.16815968937243772,
+    "std": 0.3740080323230412,
+    "coef": 0.0409355999886837
+   }
+  ]
+ }
+}

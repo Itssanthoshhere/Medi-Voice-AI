@@ -1,0 +1,149 @@
+{
+ "seed": 42,
+ "heart": {
+  "rows": 4238,
+  "positives": 644,
+  "base_rate": 0.1519584709768759,
+  "train": 3390,
+  "test": 848,
+  "features": [
+   "age",
+   "male",
+   "sysBP",
+   "diaBP",
+   "totChol",
+   "glucose",
+   "BMI",
+   "heartRate",
+   "currentSmoker",
+   "BPMeds",
+   "diabetes"
+  ],
+  "models": {
+   "base_rate_only": {
+    "auc": 0.5,
+    "avg_precision": 0.15212264150943397,
+    "brier": 0.1289813855720082,
+    "ece": 0.00020523737964045496,
+    "top_decile_capture": 0.08527131782945736
+   },
+   "age_only_logistic": {
+    "auc": 0.6421008937909024,
+    "avg_precision": 0.22403549925029878,
+    "brier": 0.12586392516706948,
+    "ece": 0.01690851500633762,
+    "top_decile_capture": 0.13953488372093023
+   },
+   "logistic_regression": {
+    "auc": 0.6991946178477859,
+    "avg_precision": 0.3020161999181348,
+    "brier": 0.12154378055360525,
+    "ece": 0.02871690609168409,
+    "top_decile_capture": 0.21705426356589147,
+    "cv_auc_mean": 0.7283208104685521,
+    "cv_auc_std": 0.023717385420870252
+   },
+   "random_forest": {
+    "auc": 0.6753889445935893,
+    "avg_precision": 0.2593150324359665,
+    "brier": 0.12301082692215441,
+    "ece": 0.01692969097567707,
+    "top_decile_capture": 0.21705426356589147,
+    "cv_auc_mean": 0.7161435204727733,
+    "cv_auc_std": 0.022785855461627914
+   },
+   "gradient_boosting": {
+    "auc": 0.6655777296201657,
+    "avg_precision": 0.24874023092158953,
+    "brier": 0.12779459023138212,
+    "ece": 0.036649135491206845,
+    "top_decile_capture": 0.2248062015503876,
+    "cv_auc_mean": 0.6927243562684677,
+    "cv_auc_std": 0.023412083220617594
+   }
+  },
+  "shipped": {
+   "model": "logistic_regression",
+   "auc": 0.6991946178477859,
+   "avg_precision": 0.3020161999181348,
+   "brier": 0.12154378055360525,
+   "ece": 0.02871690609168409,
+   "top_decile_capture": 0.21705426356589147
+  }
+ },
+ "diabetes": {
+  "rows": 253680,
+  "positives": 35346,
+  "base_rate": 0.13933301797540207,
+  "train": 202944,
+  "test": 50736,
+  "features": [
+   "Age",
+   "Sex",
+   "BMI",
+   "HighBP",
+   "HighChol",
+   "GenHlth",
+   "HeartDiseaseorAttack",
+   "DiffWalk"
+  ],
+  "models": {
+   "base_rate_only": {
+    "auc": 0.5,
+    "avg_precision": 0.13932907600126143,
+    "brier": 0.11991648460617611,
+    "ece": 4.927467675802655e-06,
+    "top_decile_capture": 0.09746781723015985
+   },
+   "age_only_logistic": {
+    "auc": 0.6480338490589715,
+    "avg_precision": 0.19208025137645238,
+    "brier": 0.11654422002136752,
+    "ece": 0.019451601331363578,
+    "top_decile_capture": 0.14429197906351676
+   },
+   "logistic_regression": {
+    "auc": 0.8162223833164395,
+    "avg_precision": 0.3991558810910796,
+    "brier": 0.09995956189842681,
+    "ece": 0.013217522586729927,
+    "top_decile_capture": 0.3229594001980478,
+    "cv_auc_mean": 0.8201694384500527,
+    "cv_auc_std": 0.0015970776230167282
+   },
+   "random_forest": {
+    "auc": 0.8189548877616368,
+    "avg_precision": 0.41223032879678706,
+    "brier": 0.09861262844350686,
+    "ece": 0.0036178675023186392,
+    "top_decile_capture": 0.33173008912151647,
+    "cv_auc_mean": 0.8225362864557412,
+    "cv_auc_std": 0.002032969042567871
+   },
+   "gradient_boosting": {
+    "auc": 0.8222330718624322,
+    "avg_precision": 0.4162372652929541,
+    "brier": 0.09817436861734924,
+    "ece": 0.004338373521225767,
+    "top_decile_capture": 0.33399349271466966,
+    "cv_auc_mean": 0.8256864752514511,
+    "cv_auc_std": 0.0018649304076849313
+   },
+   "logistic_all_21_questions": {
+    "auc": 0.8206978318267664,
+    "avg_precision": 0.4047508719967802,
+    "brier": 0.09932400738162371,
+    "ece": 0.013735538451380777,
+    "top_decile_capture": 0.32791059555807045
+   }
+  },
+  "shipped": {
+   "model": "logistic_regression",
+   "auc": 0.8162223833164395,
+   "avg_precision": 0.3991558810910796,
+   "brier": 0.09995956189842681,
+   "ece": 0.013217522586729927,
+   "top_decile_capture": 0.3229594001980478
+  }
+ }
+}

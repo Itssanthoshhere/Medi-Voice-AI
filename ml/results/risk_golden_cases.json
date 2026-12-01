@@ -1,0 +1,586 @@
+{
+ "heart": [
+  {
+   "inputs": {
+    "age": 40.0,
+    "male": 0.0,
+    "sysBP": 111.0,
+    "diaBP": 79.0,
+    "totChol": 185.0,
+    "glucose": 81.0,
+    "BMI": 22.9,
+    "heartRate": 75.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.02792
+  },
+  {
+   "inputs": {
+    "age": 53.0,
+    "male": 0.0,
+    "sysBP": 123.0,
+    "diaBP": 81.0,
+    "totChol": 317.0,
+    "glucose": null,
+    "BMI": 20.33,
+    "heartRate": 80.0,
+    "currentSmoker": 1.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.13768
+  },
+  {
+   "inputs": {
+    "age": 42.0,
+    "male": 1.0,
+    "sysBP": 118.0,
+    "diaBP": 85.0,
+    "totChol": 241.0,
+    "glucose": 74.0,
+    "BMI": 30.03,
+    "heartRate": 68.0,
+    "currentSmoker": 1.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.09515
+  },
+  {
+   "inputs": {
+    "age": 63.0,
+    "male": 0.0,
+    "sysBP": 143.0,
+    "diaBP": 87.0,
+    "totChol": 192.0,
+    "glucose": 100.0,
+    "BMI": 23.64,
+    "heartRate": 75.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.20886
+  },
+  {
+   "inputs": {
+    "age": 42.0,
+    "male": 1.0,
+    "sysBP": 142.5,
+    "diaBP": 90.0,
+    "totChol": 249.0,
+    "glucose": 82.0,
+    "BMI": 26.14,
+    "heartRate": 59.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.10202
+  },
+  {
+   "inputs": {
+    "age": 67.0,
+    "male": 0.0,
+    "sysBP": 173.0,
+    "diaBP": 100.0,
+    "totChol": null,
+    "glucose": null,
+    "BMI": 33.6,
+    "heartRate": 60.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.34879
+  },
+  {
+   "inputs": {
+    "age": 49.0,
+    "male": 0.0,
+    "sysBP": 112.0,
+    "diaBP": 79.0,
+    "totChol": 170.0,
+    "glucose": 80.0,
+    "BMI": 21.0,
+    "heartRate": 60.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.04802
+  },
+  {
+   "inputs": {
+    "age": 64.0,
+    "male": 1.0,
+    "sysBP": 123.0,
+    "diaBP": 81.0,
+    "totChol": 210.0,
+    "glucose": 75.0,
+    "BMI": 26.49,
+    "heartRate": 60.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.23287
+  },
+  {
+   "inputs": {
+    "age": 55.0,
+    "male": 0.0,
+    "sysBP": 130.0,
+    "diaBP": 84.0,
+    "totChol": 265.0,
+    "glucose": 69.0,
+    "BMI": 29.66,
+    "heartRate": 76.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.10411
+  },
+  {
+   "inputs": {
+    "age": 49.0,
+    "male": 1.0,
+    "sysBP": 132.0,
+    "diaBP": 85.0,
+    "totChol": 215.0,
+    "glucose": 75.0,
+    "BMI": 33.14,
+    "heartRate": 81.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.11941
+  },
+  {
+   "inputs": {
+    "age": 45.0,
+    "male": 0.0,
+    "sysBP": 117.5,
+    "diaBP": 76.0,
+    "totChol": 311.0,
+    "glucose": 67.0,
+    "BMI": 26.27,
+    "heartRate": 68.0,
+    "currentSmoker": 1.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.07254
+  },
+  {
+   "inputs": {
+    "age": 64.0,
+    "male": 1.0,
+    "sysBP": 102.5,
+    "diaBP": 63.5,
+    "totChol": 263.0,
+    "glucose": 99.0,
+    "BMI": 28.82,
+    "heartRate": 64.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.2215
+  },
+  {
+   "inputs": {
+    "age": 48.0,
+    "male": 1.0,
+    "sysBP": 133.0,
+    "diaBP": 77.5,
+    "totChol": 247.0,
+    "glucose": 95.0,
+    "BMI": 33.99,
+    "heartRate": 81.0,
+    "currentSmoker": 1.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.19336
+  },
+  {
+   "inputs": {
+    "age": 51.0,
+    "male": 1.0,
+    "sysBP": 125.0,
+    "diaBP": 94.0,
+    "totChol": 205.0,
+    "glucose": 90.0,
+    "BMI": 29.11,
+    "heartRate": 72.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.13037
+  },
+  {
+   "inputs": {
+    "age": 53.0,
+    "male": 0.0,
+    "sysBP": 146.0,
+    "diaBP": 89.0,
+    "totChol": 272.0,
+    "glucose": 67.0,
+    "BMI": 25.5,
+    "heartRate": 73.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.11734
+  },
+  {
+   "inputs": {
+    "age": 60.0,
+    "male": 1.0,
+    "sysBP": 141.0,
+    "diaBP": 81.0,
+    "totChol": 166.0,
+    "glucose": 101.0,
+    "BMI": 19.42,
+    "heartRate": 67.0,
+    "currentSmoker": 1.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.34345
+  },
+  {
+   "inputs": {
+    "age": 62.0,
+    "male": 1.0,
+    "sysBP": 130.0,
+    "diaBP": 77.5,
+    "totChol": 292.0,
+    "glucose": 72.0,
+    "BMI": 24.75,
+    "heartRate": 72.0,
+    "currentSmoker": 1.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.3426
+  },
+  {
+   "inputs": {
+    "age": 63.0,
+    "male": 0.0,
+    "sysBP": 155.0,
+    "diaBP": 92.5,
+    "totChol": 237.0,
+    "glucose": 83.0,
+    "BMI": 31.5,
+    "heartRate": 62.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.23983
+  },
+  {
+   "inputs": {
+    "age": 35.0,
+    "male": 1.0,
+    "sysBP": 108.0,
+    "diaBP": 72.0,
+    "totChol": 290.0,
+    "glucose": 84.0,
+    "BMI": 22.91,
+    "heartRate": 55.0,
+    "currentSmoker": 0.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.04159
+  },
+  {
+   "inputs": {
+    "age": 54.0,
+    "male": 1.0,
+    "sysBP": 141.5,
+    "diaBP": 91.0,
+    "totChol": 267.0,
+    "glucose": 87.0,
+    "BMI": 25.36,
+    "heartRate": 92.0,
+    "currentSmoker": 1.0,
+    "BPMeds": 0.0,
+    "diabetes": 0.0
+   },
+   "risk": 0.28751
+  }
+ ],
+ "diabetes": [
+  {
+   "inputs": {
+    "Age": 12.0,
+    "Sex": 0.0,
+    "BMI": 31.0,
+    "HighBP": 0.0,
+    "HighChol": 0.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.11386
+  },
+  {
+   "inputs": {
+    "Age": 10.0,
+    "Sex": 0.0,
+    "BMI": 30.0,
+    "HighBP": 0.0,
+    "HighChol": 0.0,
+    "GenHlth": 1.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.02964
+  },
+  {
+   "inputs": {
+    "Age": 6.0,
+    "Sex": 0.0,
+    "BMI": 25.0,
+    "HighBP": 0.0,
+    "HighChol": 1.0,
+    "GenHlth": 2.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.03376
+  },
+  {
+   "inputs": {
+    "Age": 13.0,
+    "Sex": 1.0,
+    "BMI": 23.0,
+    "HighBP": 1.0,
+    "HighChol": 0.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.16827
+  },
+  {
+   "inputs": {
+    "Age": 9.0,
+    "Sex": 1.0,
+    "BMI": 29.0,
+    "HighBP": 1.0,
+    "HighChol": 1.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.24691
+  },
+  {
+   "inputs": {
+    "Age": 9.0,
+    "Sex": 1.0,
+    "BMI": 23.0,
+    "HighBP": 0.0,
+    "HighChol": 1.0,
+    "GenHlth": 2.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.05368
+  },
+  {
+   "inputs": {
+    "Age": 12.0,
+    "Sex": 0.0,
+    "BMI": 20.0,
+    "HighBP": 0.0,
+    "HighChol": 0.0,
+    "GenHlth": 1.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.01796
+  },
+  {
+   "inputs": {
+    "Age": 7.0,
+    "Sex": 1.0,
+    "BMI": 22.0,
+    "HighBP": 1.0,
+    "HighChol": 1.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.12287
+  },
+  {
+   "inputs": {
+    "Age": 10.0,
+    "Sex": 1.0,
+    "BMI": 40.0,
+    "HighBP": 0.0,
+    "HighChol": 0.0,
+    "GenHlth": 2.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.1255
+  },
+  {
+   "inputs": {
+    "Age": 6.0,
+    "Sex": 1.0,
+    "BMI": 27.0,
+    "HighBP": 0.0,
+    "HighChol": 0.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.04616
+  },
+  {
+   "inputs": {
+    "Age": 3.0,
+    "Sex": 0.0,
+    "BMI": 23.0,
+    "HighBP": 1.0,
+    "HighChol": 0.0,
+    "GenHlth": 2.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.02214
+  },
+  {
+   "inputs": {
+    "Age": 7.0,
+    "Sex": 0.0,
+    "BMI": 27.0,
+    "HighBP": 0.0,
+    "HighChol": 0.0,
+    "GenHlth": 1.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.01533
+  },
+  {
+   "inputs": {
+    "Age": 9.0,
+    "Sex": 1.0,
+    "BMI": 26.0,
+    "HighBP": 1.0,
+    "HighChol": 1.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 1.0
+   },
+   "risk": 0.22334
+  },
+  {
+   "inputs": {
+    "Age": 5.0,
+    "Sex": 0.0,
+    "BMI": 22.0,
+    "HighBP": 0.0,
+    "HighChol": 0.0,
+    "GenHlth": 1.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.00775
+  },
+  {
+   "inputs": {
+    "Age": 13.0,
+    "Sex": 0.0,
+    "BMI": 28.0,
+    "HighBP": 1.0,
+    "HighChol": 0.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.1965
+  },
+  {
+   "inputs": {
+    "Age": 8.0,
+    "Sex": 1.0,
+    "BMI": 36.0,
+    "HighBP": 1.0,
+    "HighChol": 1.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.3322
+  },
+  {
+   "inputs": {
+    "Age": 3.0,
+    "Sex": 0.0,
+    "BMI": 31.0,
+    "HighBP": 0.0,
+    "HighChol": 1.0,
+    "GenHlth": 4.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.09628
+  },
+  {
+   "inputs": {
+    "Age": 4.0,
+    "Sex": 1.0,
+    "BMI": 30.0,
+    "HighBP": 1.0,
+    "HighChol": 0.0,
+    "GenHlth": 2.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.05362
+  },
+  {
+   "inputs": {
+    "Age": 10.0,
+    "Sex": 1.0,
+    "BMI": 29.0,
+    "HighBP": 1.0,
+    "HighChol": 1.0,
+    "GenHlth": 3.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.27476
+  },
+  {
+   "inputs": {
+    "Age": 5.0,
+    "Sex": 0.0,
+    "BMI": 27.0,
+    "HighBP": 0.0,
+    "HighChol": 0.0,
+    "GenHlth": 2.0,
+    "HeartDiseaseorAttack": 0.0,
+    "DiffWalk": 0.0
+   },
+   "risk": 0.01949
+  }
+ ]
+}

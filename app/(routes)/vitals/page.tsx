@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import LogVitalsModal from "@/components/LogVitalsModal";
+import RiskAssessmentCard from "@/components/RiskAssessmentCard";
 import {
   Activity,
   Heart,
@@ -321,6 +322,9 @@ export default function VitalsPage() {
           </div>
         )}
       </div>
+
+      {/* Personal health risk estimate (ML) */}
+      <RiskAssessmentCard />
 
       {/* Log Vitals Modal */}
       <LogVitalsModal
