@@ -1,12 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { User, Bot, Volume2, Square } from "lucide-react";
+import { User, Bot, Volume2, Square, BookOpen } from "lucide-react";
+
+export type ChatSource = { n: number; title: string; url: string; cited: boolean };
 
 export type Message = {
   role: "user" | "assistant";
   content: string;
   timestamp?: string;
+  sources?: ChatSource[];
 };
 
 interface ChatMessageProps {
@@ -105,6 +108,29 @@ export default function ChatMessage({
         >
           {message.content}
         </div>
+        {!isUser && message.sources && message.sources.length > 0 && (
+          <div className="mt-3 pt-2 border-t border-gray-100 text-xs text-gray-500">
+            <div className="flex items-center gap-1.5 font-semibold text-gray-600 mb-1">
+              <BookOpen className="w-3.5 h-3.5" />
+              {message.sources.some((s) => s.cited) ? "Sources" : "Related reading"} · MedlinePlus (NLM)
+            </div>
+            <ul className="space-y-0.5">
+              {message.sources.map((s) => (
+                <li key={s.url}>
+                  [{s.n}]{" "}
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline hover:text-primary"
+                  >
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );
